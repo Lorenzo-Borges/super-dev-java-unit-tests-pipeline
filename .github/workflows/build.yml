@@ -5,4 +5,4 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - name: Clonar o projeto
-          user: actions/checkout@v7
+          uses: actions/checkout@v7
