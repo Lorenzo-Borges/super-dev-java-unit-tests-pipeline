@@ -11,6 +11,27 @@ jobs:
       steps:
         - name: Clonar o projeto
           uses: actions/checkout@v7
+        - name: Instalar java
+          uses: actions/setup-java@v6
+          with:
+            distribution: 'oracle'
+            java-version: '26'
+        - name: Compilar o projeto
+          working-directory: ./ecommerce-testes
+          run: mvn -B compile
+    testes-aplicacao:
+      runs-on: ubuntu-22.04
+      steps:
+        - name: Clonar
+          uses: actions/checkout@v7
+        - name: Instalar java
+          uses: actions/setup-java@v6
+          with:
+            distribution: temurin
+            java-version: 26
+        - name: Executar os testes
+          working-directory: ./ecommerce-testes
+          run: mvn -B test
 # git add .
 # git commit -m "fix: ajustado o workflow adicionando trigger
 # git push origin fix/workflows
